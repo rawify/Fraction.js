@@ -1631,10 +1631,18 @@ describe('Fraction', function () {
 });
 
 describe('log normalization', function () {
-  for (const [value, base] of [[2, [1, 4]], ['1/2', [4]], ['3/2', ['4/9']], ['2/3', ['9/4']]]) {
+  const cases = [
+    [2, [1, 4], [-1, 1, 2]],
+    ['1/2', [4], [-1, 1, 2]],
+    ['3/2', ['4/9'], [-1, 1, 2]],
+    ['2/3', ['9/4'], [-1, 1, 2]],
+    // A reduced denominator other than 2 must stay positive after normalization.
+    [[81, 16], [8, 27], [-1, 4, 3]]
+  ];
+  for (const [value, base, [sign, numerator, denominator]] of cases) {
     it('normalizes the negative logarithm of ' + value + ' to base ' + base.join('/'), function () {
-      const result = new Fraction(value).log(...base);
-      const expected = new Fraction(-1, 2);
+      const result = new Fraction(...(Array.isArray(value) ? value : [value])).log(...base);
+      const expected = new Fraction(sign * numerator, denominator);
 
       assert.deepStrictEqual([result.s, result.n, result.d], [expected.s, expected.n, expected.d]);
       assert.strictEqual(result.toFraction(), expected.toFraction());
