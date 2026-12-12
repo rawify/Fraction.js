@@ -60,12 +60,11 @@ const P = {
 
 function assign(n, s) {
 
-  try {
-    n = BigInt(n);
-  } catch (e) {
+  // BigInt treats whitespace as zero, but each numeric token needs digits.
+  if (!/^\d+$/.test(n)) {
     throw InvalidParameter();
   }
-  return n * s;
+  return BigInt(n) * s;
 }
 
 function ifloor(x) {
