@@ -15,6 +15,22 @@ var tests = [{
   set: " 123",
   expectError: InvalidParameter()
 }, {
+  label: "Whitespace is not a number",
+  set: " ",
+  expectError: InvalidParameter()
+}, {
+  set: " /2",
+  expectError: InvalidParameter()
+}, {
+  set: "1/ ",
+  expectError: InvalidParameter()
+}, {
+  set: "1  /2",
+  expectError: InvalidParameter()
+}, {
+  set: "1.( )",
+  expectError: InvalidParameter()
+}, {
   set: 0,
   expect: 0
 }, {
